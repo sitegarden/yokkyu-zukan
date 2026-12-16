@@ -1,5 +1,5 @@
 // Original vector mascots: all assets are local, no image service needed.
-function mascot(t, cls='') {
+function vectorMascot(t, cls='') {
  const ink='#443b52', c=t.color, cream='#fff8ef';
  const shapes={
  fox:`<path d="M121 131Q161 95 151 70Q181 93 171 125Q164 150 134 150" fill="${c}"/><path d="M151 70Q166 79 170 92L155 99Z" fill="${cream}" stroke="none"/><path d="M49 71L44 28Q65 33 80 57Q100 51 121 57L153 28L149 78Q157 93 146 116Q136 137 100 139Q64 139 51 116Q42 94 49 71Z" fill="${c}"/><path d="M52 39L70 59L54 67Z M145 39L130 60L145 68Z" fill="${cream}"/><path d="M61 110Q76 92 100 109Q124 92 141 110Q128 136 100 136Q72 136 61 110Z" fill="${cream}" stroke="none"/>`,
@@ -21,4 +21,13 @@ function mascot(t, cls='') {
  const face=sleepy?'<path d="M70 98q8 8 16 0M114 98q8 8 16 0" fill="none" stroke-width="3"/>':`<ellipse cx="77" cy="96" rx="5.8" ry="8.5" fill="${ink}" stroke="none"/><ellipse cx="123" cy="96" rx="5.8" ry="8.5" fill="${ink}" stroke="none"/><circle cx="79" cy="93" r="1.9" fill="white" stroke="none"/><circle cx="125" cy="93" r="1.9" fill="white" stroke="none"/>`;
  const mouth=['owl','bird'].includes(t.shape)?'':`<path d="M94 110Q100 116 106 110" fill="none" stroke-width="2.6"/>`;
  return `<svg class="mascot ${cls}" viewBox="0 0 200 185" role="img" aria-label="${t.name}のイラスト" xmlns="http://www.w3.org/2000/svg"><ellipse cx="100" cy="162" rx="55" ry="9" fill="${ink}" opacity=".09"/><g stroke="${ink}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">${shapes[t.shape]}<ellipse cx="62" cy="111" rx="8" ry="4" fill="#e78da5" opacity=".65" stroke="none"/><ellipse cx="138" cy="111" rx="8" ry="4" fill="#e78da5" opacity=".65" stroke="none"/>${face}${mouth}<g transform="translate(139 25) rotate(10 16 16)" stroke-width="2.2">${symbols[t.motif]}</g></g></svg>`;
+}
+
+// Replace images/<character-id>.png to update all character illustrations.
+function mascot(t, cls='') {
+ return `<img class="mascot portrait ${cls}" src="images/${t.id}.png" alt="${t.name}のイラスト" decoding="async" width="768" height="1024">`;
+}
+function loadPortrait(t){
+ const load=src=>new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=src;});
+ return load(`images/${t.id}.png`).catch(()=>load('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(vectorMascot(t))));
 }
